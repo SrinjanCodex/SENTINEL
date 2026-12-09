@@ -3,7 +3,7 @@ SENTINEL — Pydantic Schemas
 Defines request validation and response serialization schemas for all API endpoints.
 """
 from datetime import datetime
-from typing import List, Optional, Any, Dict
+from typing import List, Optional, Any, Dict, Union
 from pydantic import BaseModel, Field, field_validator, ConfigDict
 
 
@@ -130,7 +130,7 @@ class LinkedReportDetail(BaseModel):
     """Detailed metadata for a report linked to an incident cluster."""
     report_id: str
     match_score: Optional[float] = None
-    match_reasons: Optional[Dict[str, Any]] = None
+    match_reasons: Optional[Union[Dict[str, Any], List[Any]]] = None
     is_independent: bool = True
     added_by: str = "system"
     distance_from_centroid_meters: Optional[float] = None
